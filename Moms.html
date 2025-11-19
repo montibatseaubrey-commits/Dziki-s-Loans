@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dziki's Personal Loans</title>
+  <meta name="description" content="Dziki's Personal Loans — Fast. Trusted. Personal loan solutions in Botswana." />
+
+  <!-- Basic CSS (single-file for easy drop-in) -->
+  <style>
+    :root{
+      --navy: #0b2545;              /* primary base */
+      --green: #1e8f6e;             /* subtle green accents */
+      --soft-blue: #7aaedb;         /* soft blue with slight purple tint */
+      --accent-purple: #8a7fd1;     /* tiny purple for gradient depth */
+      --gold: #f2c94c;              /* highlight yellow/gold */
+      --muted: #f6f8fa;
+      --text: #0f1b2d;
+      --radius: 12px;
+      --max-width: 1100px;
+      --shadow: 0 6px 24px rgba(11,37,69,0.12);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--muted) 0%, #ffffff 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    /* Header / Hero */
+    header{
+      background: linear-gradient(135deg, var(--navy) 0%, var(--soft-blue) 100%);
+      color: white;
+      border-radius: 16px;
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .logo{
+      width:88px;
+      height:88px;
+      border-radius:12px;
+      background: linear-gradient(180deg, var(--green), var(--accent-purple));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.08);
+      color:white;
+    }
+
+    h1{
+      margin:0;
+      font-size:24px;
+      letter-spacing:0.2px;
+    }
+
+    .tagline{
+      margin:6px 0 0 0;
+      opacity:0.95;
+      font-weight:600;
+      color: #eaf6ff;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+      align-items:center;
+      margin-top:22px;
+    }
+
+    /* IMAGE PLACEHOLDER (hero) */
+    .hero-photo{
+      width:100%;
+      height:300px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position:relative;
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+    .hero-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* right card with quick actions */
+    .quick-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      color:white;
+      box-shadow:0 6px 18px rgba(2,6,23,0.15);
+      border-left:6px solid var(--green);
+    }
+
+    .quick-card h3{ margin:0 0 8px 0; font-size:18px; }
+    .quick-card p{ margin:0 0 12px 0; font-size:14px; opacity:0.95; }
+
+    .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      text-decoration:none;
+      cursor:pointer;
+      border: none;
+    }
+
+    .btn-whatsapp{
+      background: linear-gradient(90deg, var(--green), #25d366);
+      color:white;
+      box-shadow: 0 8px 18px rgba(30,143,110,0.18);
+    }
+    .btn-call{
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn-email{
+      background: linear-gradient(90deg, var(--soft-blue), var(--accent-purple));
+      color: white;
+    }
+
+    .small-note{ font-size:12px; opacity:0.9; margin-top:10px; }
+
+    /* Sections */
+    section{ margin:28px 0; padding:18px; border-radius:12px; background:white; box-shadow: var(--shadow); }
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .section-title .dot{
+      width:12px; height:12px; border-radius:4px; background:var(--navy);
+      box-shadow: 0 2px 10px rgba(11,37,69,0.12);
+    }
+    h2{ margin:0; font-size:18px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:12px;
+    }
+
+    .card{
+      background: linear-gradient(180deg,#fff,#fbfdff);
+      border-radius:10px;
+      padding:14px;
+      border-left:6px solid var(--green);
+      min-height:110px;
+    }
+    .card h4{ margin:0 0 8px 0; font-size:15px; color:var(--navy); }
+    .card p{ margin:0; font-size:13px; color:#334155; }
+
+    /* Requirements list */
+    .req-list{ display:flex; gap:12px; flex-wrap:wrap; }
+    .req-item{
+      background:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #eef2f6;
+      min-width:160px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .req-item .marker{ width:10px; height:10px; border-radius:3px; background:var(--gold); }
+
+    /* Apply form */
+    .apply{
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .form-col{ flex:1 1 360px; min-width:240px; }
+    input, textarea, select{
+      width:100%;
+      padding:12px;
+      font-size:14px;
+      border-radius:8px;
+      border:1px solid #e6eef6;
+      outline:none;
+    }
+    textarea{ min-height:120px; resize:vertical; }
+
+    .apply .submit{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:8px;
+    }
+
+    /* Testimonials / small info */
+    .test{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .test .meta{ font-size:13px; color:#334155; }
+
+    /* Footer */
+    footer{
+      margin-top:18px;
+      padding:18px;
+      text-align:center;
+      background:linear-gradient(180deg,var(--navy), #08172b);
+      color:white;
+      border-radius:12px;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width:520px){
+      .grid{ grid-template-columns: 1fr; }
+      .brand h1{ font-size:18px; }
+      .logo{ width:64px; height:64px; font-size:16px; }
+    }
+
+    /* small utility */
+    .muted{ color:#6b7280; font-size:13px; }
+    .small{ font-size:13px; }
+    .double-line{
+      height:6px;
+      background: linear-gradient(90deg, var(--green), transparent 40%, var(--gold) 70%);
+      border-radius:6px;
+      margin-top:12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <div class="logo">DZ</div>
+          <div>
+            <h1>Dziki's Personal Loans</h1>
+            <div class="tagline">Dziki’s Personal Loans — Here to Help You Grow.</div>
+          </div>
+        </div>
+
+        <div class="muted small">Contact: <strong>+267 7556 1382</strong> • <a href="mailto:dzikamaninhlamba@gmail.com" style="color:#eaf6ff; text-decoration:underline;">dzikamaninhlamba@gmail.com</a></div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Left: intro -->
+        <div>
+          <div class="hero-photo" id="hero-photo">
+            <!-- PLACEHOLDER: Replace with the main professional image.
+                 Put your photo file named: hero-photo.jpg (or change the src below)
+            -->
+            <img src="hero-photo.jpg" alt="Dziki - professional photo" onerror="this.style.opacity='0.06'; this.style.background='linear-gradient(135deg,var(--soft-blue), var(--navy))'">
+          </div>
+
+          <div style="margin-top:14px; color:#eaf6ff;">
+            <p style="margin:0 0 8px 0; font-weight:700;">Fast • Trusted • Personal</p>
+            <p style="margin:0; opacity:0.95;">We offer personal loans for government employees, parastatals, private companies, and council staff. Low documentation, flexible terms, and fast approvals.</p>
+          </div>
+
+          <div class="double-line"></div>
+        </div>
+
+        <!-- Right: quick actions card -->
+        <aside class="quick-card">
+          <h3>Quick Contact</h3>
+          <p>Speak directly with Dziki for tailored loan advice.</p>
+
+          <div class="actions">
+            <a class="btn btn-whatsapp" href="https://wa.me/26775561382" target="_blank" rel="noopener">
+              <!-- WhatsApp icon (simple) -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="transform:translateY(1px)">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 3.48 20.52L2 22l1.48-.48A11.82 11.82 0 1 0 20.52 3.48z" fill="#fff" opacity="0.06"></path>
+                <path d="M16.65 7.35a5.64 5.64 0 0 0-8 0 4.72 4.72 0 0 0 0 6.64l.2.2c.04.04.05.09.03.14l-.38 1.46c-.14.53.6.94 1.02.6l1.12-.85c.05-.04.11-.05.17-.02a6.08 6.08 0 0 0 3.72 1.18 5.64 5.64 0 0 0 4-9.6z" fill="#fff"></path>
+              </svg>
+              WhatsApp
+            </a>
+
+            <a class="btn btn-call" href="tel:+26775561382">
+              Call
+            </a>
+
+            <a class="btn btn-email" href="mailto:dzikamaninhlamba@gmail.com">
+              Email
+            </a>
+          </div>
+
+          <div class="small-note">Open hours: Mon–Fri 08:00–17:00</div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- SERVICES / LOAN TYPES -->
+    <section aria-labelledby="services">
+      <div class="section-title">
+        <div class="dot" style="background:linear-gradient(90deg,var(--soft-blue),var(--navy));"></div>
+        <h2 id="services">Loan Types</h2>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h4>Government Employees</h4>
+          <p>Competitive terms for civil service employees with easy documentation.</p>
+        </div>
+
+        <div class="card">
+          <h4>Non-Government</h4>
+          <p>Flexible personal loans for private sector staff and small business owners.</p>
+        </div>
+
+        <div class="card">
+          <h4>Parastatals & Council</h4>
+          <p>Loans for employees at parastatals (e.g. Botswana Power, Water Utility, Railways).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section aria-labelledby="requirements">
+      <div class="section-title">
+        <div class="dot" style="background:var(--green)"></div>
+        <h2 id="requirements">Minimum Requirements</h2>
+      </div>
+
+      <div class="req-list" style="margin-top:8px;">
+        <div class="req-item"><div class="marker"></div> Copy of National ID</div>
+        <div class="req-item"><div class="marker"></div> Latest Bank Statement</div>
+        <div class="req-item"><div class="marker"></div> Payslip</div>
+        <div class="req-item"><div class="marker"></div> Employment Confirmation</div>
+        <div class="req-item"><div class="marker"></div> Any additional supporting docs</div>
+      </div>
+    </section>
+
+    <!-- APPLY / CONTACT FORM -->
+    <section aria-labelledby="apply">
+      <div class="section-title">
+        <div class="dot" style="background:var(--gold)"></div>
+        <h2 id="apply">Apply Now</h2>
+      </div>
+
+      <div class="apply">
+        <div class="form-col">
+          <label class="small">Full name</label>
+          <input id="app-name" placeholder="Your full name" required>
+
+          <label class="small" style="margin-top:8px;">Phone number</label>
+          <input id="app-phone" placeholder="+267 ..." required>
+
+          <label class="small" style="margin-top:8px;">Loan amount (BWP)</label>
+          <input id="app-amount" placeholder="e.g. 5000">
+
+          <label class="small" style="margin-top:8px;">Employer</label>
+          <input id="app-employer" placeholder="e.g. Botswana Power">
+
+        </div>
+
+        <div class="form-col">
+          <label class="small">Brief message / purpose</label>
+          <textarea id="app-message" placeholder="Why you need the loan (optional)"></textarea>
+
+          <div class="submit">
+            <!-- Submit opens WhatsApp with prefilled message -->
+            <button class="btn btn-whatsapp" id="apply-whatsapp">Apply via WhatsApp</button>
+
+            <!-- Alternative: mailto -->
+            <a class="btn btn-email" id="apply-email" href="mailto:dzikamaninhlamba@gmail.com?subject=Loan%20Application%20from%20Website">Apply via Email</a>
+          </div>
+
+          <div style="margin-top:8px;" class="muted small">Tip: Using WhatsApp gets you faster replies.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE OF BUSINESS CARD / EXTRA -->
+    <section aria-labelledby="card">
+      <div class="section-title">
+        <div class="dot" style="background:linear-gradient(90deg,var(--green),var(--soft-blue));"></div>
+        <h2 id="card">Business Card (visual)</h2>
+      </div>
+
+      <p class="muted small">This is a small visual reference. The card is just a fraction of what we present to customers online.</p>
+
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px;">
+        <!-- PLACEHOLDER: Replace with the card image file named card.jpg -->
+        <div style="width:260px; border-radius:10px; overflow:hidden; box-shadow:var(--shadow)">
+          <img src="card.jpg" alt="Ziki's business card" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.opacity='0.06'; this.style.background='#fff'">
+        </div>
+
+        <div class="muted small">
+          <strong>Dzikamani Nhlamba</strong><br>
+          Sales Agent: Dziki<br>
+          WhatsApp: <a href="https://wa.me/26775561382" target="_blank">+267 7556 1382</a><br>
+          Email: <a href="mailto:dzikamaninhlamba@gmail.com">dzikamaninhlamba@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL / TRUST -->
+    <section aria-labelledby="why">
+      <div class="section-title">
+        <div class="dot" style="background:linear-gradient(90deg,var(--navy),var(--accent-purple));"></div>
+        <h2 id="why">Why choose Dziki?</h2>
+      </div>
+
+      <div class="test">
+        <div class="meta">✓ Fast approvals • ✓ Respectful & confidential • ✓ Flexible terms</div>
+        <div style="flex:1"></div>
+        <div class="muted small">Licensed advisor • Serving clients across Botswana</div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div style="max-width:var(--max-width); margin:0 auto;">
+        <div style="display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;">
+          <div>© <strong>Dziki's Personal Loans</strong> — All rights reserved.</div>
+        </div>
+
+        <div style="margin-top:8px; font-size:13px; opacity:0.9;">
+          Contact: <a href="tel:+26775561382" style="color:#fff; text-decoration:underline;">+267 7556 1382</a> • Email: <a href="mailto:dzikamaninhlamba@gmail.com" style="color:#fff; text-decoration:underline;">dzikamaninhlamba@gmail.com</a>
+        </div>
+
+        <div style="margin-top:12px; font-size:12px; opacity:0.85;">Built with care by Monty — Simple. Clean. Effective.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JS: small scripts for WhatsApp prefill & form behavior -->
+  <script>
+    // Build WhatsApp apply message from form fields
+    function buildWhatsAppMessage(){
+      const name = (document.getElementById('app-name').value || 'No name').trim();
+      const phone = (document.getElementById('app-phone').value || 'No phone').trim();
+      const amount = (document.getElementById('app-amount').value || 'Not specified').trim();
+      const employer = (document.getElementById('app-employer').value || 'Not specified').trim();
+      const message = (document.getElementById('app-message').value || '').trim();
+
+      let text = `Loan Application from Website%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AAmount: ${encodeURIComponent(amount)} BWP%0AEmployer: ${encodeURIComponent(employer)}%0AInfo: ${encodeURIComponent(message)}`;
+      return text;
+    }
+
+    document.getElementById('apply-whatsapp').addEventListener('click', function(e){
+      e.preventDefault();
+      const text = buildWhatsAppMessage();
+      // open wa.me link; number: 26775561382
+      const url = 'https://wa.me/26775561382?text=' + text;
+      window.open(url, '_blank');
+    });
+
+    // small: clicking main WhatsApp in header opens chat
+    // header already uses wa.me link in markup
+  </script>
+</body>
+</html>
